@@ -167,8 +167,10 @@ export class Track {
   /**
    * Häuserzeile als Fassaden-Backdrop hinter den Straßenrequisiten (Kenney
    * "City Kit Commercial", CC0, siehe docs/assets.md) — generischer
-   * Stadt-Look, kein echter Wiesbadener Straßengrundriss. Weiter hinten und
-   * ohne Schattenwurf, da nur Hintergrund-Silhouette im Nebel.
+   * Stadt-Look. Diese Datei ist die Strecke OHNE Geodaten; Strecken mit
+   * echtem Grundriss bauen ihre Gebäude aus OSM-Umrissen (docs/geodata.md).
+   * Weiter hinten und ohne Schattenwurf, da nur Hintergrund-Silhouette im
+   * Nebel.
    */
   private buildBuildingRow(buildings: AssetContainer[], parent: TransformNode, segmentIndex: number): void {
     const buildingWidth = 0.5 * PROP_SCALE;

@@ -7,3 +7,6 @@ __pycache__/
 web/node_modules/
 web/dist/
 # web/public/recordings/*.csv sind bewusst versionierte Test-Fixtures, nicht ignorieren.
+# Overpass-Antworten sind eine unveraenderte Teilkopie der OSM-Datenbank
+# und gehoeren nicht ins Repo - siehe docs/geodata.md.
+web/tools/route/.cache/

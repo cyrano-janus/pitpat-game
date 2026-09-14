@@ -1,7 +1,12 @@
 # Asset-Herkunft
 
-Stand: 2026-08-28. Erste echte Assets statt Box-Platzhalter (M5). Alle Quellen
-CC0 (Public Domain) - siehe jeweilige `License.txt` neben den Dateien.
+Stand: 2026-09-14. Echte Assets statt Box-Platzhalter (M5). Alle hier
+gelisteten Modelle, Texturen und Klaenge sind CC0 (Public Domain) - siehe
+jeweilige `License.txt` neben den Dateien.
+
+**Nicht CC0 sind die Streckendaten** aus OpenStreetMap: sie stehen unter ODbL
+und verlangen Namensnennung. Herkunft, Konventionen und Lizenzlage dazu stehen
+in `docs/geodata.md`, nicht hier.
 
 ## 3D-Modelle
 
@@ -68,9 +73,11 @@ lässt sich ohne Renderer direkt aus der glTF-JSON auslesen, siehe
 **Lizenz:** CC0
 **Ort:** `web/public/assets/models/city-kit-commercial/`
 
-Generischer Stadt-Look (bewusst gewählt statt eines echten Wiesbadener
-Straßengrundrisses über OpenStreetMap-Geodaten — das wäre die aufwändigere
-Alternative gewesen, siehe Chat-Verlauf). Sechs `low-detail-building-*`-
+Generischer Stadt-Look für die endlose Gerade — die Strecke ohne Geodaten.
+Strecken mit echtem Grundriss beziehen ihre Gebäude stattdessen als
+extrudierte Umrisse aus OpenStreetMap (`docs/geodata.md`); dieses Kit bleibt
+die Kulisse für alles, wofür es keine Geodaten gibt.
+Sechs `low-detail-building-*`-
 Varianten (a, b, c, d, e, h) als Häuserzeile hinter den Straßenrequisiten
 (`render/track.ts`, `buildBuildingRow()`), pro Segment 8 Gebäude je Seite,
 Variante rotiert deterministisch durch. Gleiches Farbpaletten-Prinzip wie
