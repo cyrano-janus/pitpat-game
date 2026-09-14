@@ -62,12 +62,28 @@ describe("RoutePath - Rundenlogik", () => {
 
   it("hat an der Naht keinen groesseren Richtungssprung als sonst", () => {
     // sampleAt(0) == sampleAt(lapLengthM) prueft nur das Modulo. Der
-    // eigentliche Naht-Test geht UEBER den Ringschluss hinweg: die
-    // Richtungsaenderung dort muss so gross sein wie ueberall sonst.
-    // Kreis mit Radius 50, Schritt ~1 m => rund 0,02 rad pro Meter.
-    const before = path.sampleAt(path.lapLengthM - 0.5).headingRad;
-    const after = path.sampleAt(0.5).headingRad;
-    expect(Math.abs(wrapPi(after - before))).toBeLessThan(0.05);
+    // eigentliche Naht-Test geht UEBER den Ringschluss hinweg.
+    //
+    // Verglichen wird gegen den MEDIAN der Richtungsaenderung auf der
+    // restlichen Strecke, nicht gegen eine feste Schranke. Gemessen an einem
+    // Kreis mit Radius 50: ein nicht-zyklischer Glaettungsfilter hebt den
+    // Sprung an der Naht von 0,0201 auf 0,0270 rad - beides laege unter
+    // jeder plausiblen festen Schranke, das Verhaeltnis 1,00 gegen 1,35
+    // trennt dagegen sauber. Und es bleibt gueltig, wenn sich Radius,
+    // Schrittweite oder Glaettungsbreite aendern.
+    const steps: number[] = [];
+    for (let s = 1; s < path.lapLengthM - 1; s += 1) {
+      steps.push(
+        Math.abs(wrapPi(path.sampleAt(s + 0.5).headingRad - path.sampleAt(s - 0.5).headingRad)),
+      );
+    }
+    steps.sort((a, b) => a - b);
+    const median = steps[Math.floor(steps.length / 2)];
+
+    const seam = Math.abs(
+      wrapPi(path.sampleAt(0.5).headingRad - path.sampleAt(path.lapLengthM - 0.5).headingRad),
+    );
+    expect(seam).toBeLessThan(median * 1.2);
   });
 
   it("rechnet negative Distanzen auf den Ring zurueck", () => {
