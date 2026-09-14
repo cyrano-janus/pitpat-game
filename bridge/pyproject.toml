@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "deadrun-bridge"
+version = "0.1.0"
+description = "BLE-Bruecke zwischen dem PitPat DeeRun Laufband und dem DEADRUN-Spiel"
+requires-python = ">=3.9"
+dependencies = [
+    "bleak>=0.22",
+    "websockets>=12.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+]
+
+[project.scripts]
+deadrun-bridge = "deadrun_bridge.__main__:run"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/deadrun_bridge"]

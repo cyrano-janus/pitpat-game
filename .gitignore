@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+/recordings/*.csv
+*.egg-info/
+web/node_modules/
+web/dist/
+# web/public/recordings/*.csv sind bewusst versionierte Test-Fixtures, nicht ignorieren.

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DEADRUN</title>
+    <style>
+      html, body { margin: 0; padding: 0; overflow: hidden; background: #000; }
+      #renderCanvas { width: 100vw; height: 100vh; display: block; touch-action: none; }
+      #hud {
+        position: fixed; top: 8px; left: 8px; z-index: 10;
+        font: 13px/1.4 monospace; color: #0f0; background: rgba(0,0,0,0.5);
+        padding: 6px 10px; border-radius: 4px; pointer-events: none;
+        white-space: pre;
+      }
+      #debugGraph {
+        position: fixed; bottom: 8px; left: 8px; z-index: 10;
+        border-radius: 4px; pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="renderCanvas"></canvas>
+    <div id="hud"></div>
+    <canvas id="debugGraph" width="300" height="80"></canvas>
+    <div id="gameHud"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
