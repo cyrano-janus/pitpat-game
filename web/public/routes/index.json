@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "routes": [
+    {
+      "id": "wiesbaden-kurpark",
+      "name": "Kurpark Wiesbaden",
+      "lengthM": 1090.47,
+      "closed": true,
+      "landmarkCount": 21,
+      "bytes": 19938,
+      "extractedAt": "2026-09-14T16:19:42.576Z"
+    }
+  ]
+}

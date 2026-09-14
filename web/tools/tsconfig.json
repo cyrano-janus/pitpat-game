@@ -1,0 +1,19 @@
+{
+  "//": "Eigene Konfiguration fuer die Bauzeit-Werkzeuge: sie laufen unter Node, nicht im Browser. Deshalb Node-Typen statt DOM - ein Werkzeug, das versehentlich window anfasst, soll hier auffallen.",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022"],
+    "types": ["node"],
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true
+  },
+  "include": ["route"]
+}

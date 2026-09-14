@@ -67,7 +67,9 @@ async function runGameMode(
   graphCanvas: HTMLCanvasElement,
   gameHudContainer: HTMLElement,
 ): Promise<void> {
-  const { scene, camera, track, pipeline } = await createGameScene(engine);
+  const params0 = new URLSearchParams(window.location.search);
+  const routeId = params0.get("world") === "route" ? (params0.get("route") ?? undefined) : undefined;
+  const { scene, camera, world, pipeline } = await createGameScene(engine, routeId);
   const threatVisuals = new ThreatVisuals(scene, camera, pipeline);
 
   const params = new URLSearchParams(window.location.search);
@@ -150,10 +152,11 @@ async function runGameMode(
       previousThreatLevel = currentThreatLevel;
     }
 
-    camera.position.z = player.distanceM;
-    track.update(player.distanceM);
+    // Die eine Zeile, die frueher zwei war - und die Annahme "die Kamera
+    // laeuft entlang +Z" enthielt. Siehe render/world.ts.
+    world.update(player.distanceM, frameDt);
     threatVisuals.update(frameDt, currentThreatLevel);
-    audioMixer.updateHordePosition(camera.position.z, horde.gapM, horde.maxGapM);
+    audioMixer.updateHordePosition(player.distanceM, horde.gapM, horde.maxGapM);
 
     debugGraph.push(smoother.rawKmh, smoother.smoothedValueKmh);
     debugGraph.draw();
@@ -176,6 +179,11 @@ async function runGameMode(
       `Quelle: ${source.name}\n` +
       `v roh/geglaettet: ${smoother.rawKmh.toFixed(1)} / ${smoother.smoothedValueKmh.toFixed(1)} km/h\n` +
       `Distanz (Spiel): ${player.distanceM.toFixed(1)} m\n` +
+      `Strecke: ${world.name}` +
+      (world.lapLengthM
+        ? ` | Runde ${Math.floor(player.distanceM / world.lapLengthM) + 1}` +
+          ` | ${(player.distanceM % world.lapLengthM).toFixed(0)}/${world.lapLengthM.toFixed(0)} m\n`
+        : `\n`) +
       `Zustand: ${latestSample?.state ?? "-"}\n` +
       `Horde: ${currentThreatLevel} | gap=${horde.gapM.toFixed(1)}m | Phase=${director.currentPhase}\n` +
       `Supplies: ${loot.supplies} | [L] speichern, [B] Basis-Statistik\n` +

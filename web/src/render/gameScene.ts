@@ -11,13 +11,16 @@ import {
   UniversalCamera,
   Vector3,
 } from "@babylonjs/core";
+import { loadRoute } from "../core/route/load";
 import { createFirstPersonCamera } from "./camera";
-import { Track } from "./track";
+import { RouteWorld } from "./routeWorld";
+import { StraightWorld } from "./straightWorld";
+import type { World } from "./world";
 
 export interface GameScene {
   scene: Scene;
   camera: UniversalCamera;
-  track: Track;
+  world: World;
   pipeline: DefaultRenderingPipeline;
 }
 
@@ -32,7 +35,7 @@ export interface GameScene {
  * sich jederzeit wieder einschalten, sobald eine neue Perf-Messung das
  * hergibt.
  */
-export async function createGameScene(engine: Engine): Promise<GameScene> {
+export async function createGameScene(engine: Engine, routeId?: string): Promise<GameScene> {
   const scene = new Scene(engine);
   scene.clearColor = new Color4(0.02, 0.02, 0.035, 1);
 
@@ -52,7 +55,22 @@ export async function createGameScene(engine: Engine): Promise<GameScene> {
   shadowGenerator.useExponentialShadowMap = true;
   shadowGenerator.blurKernel = 16;
 
-  const track = await Track.create(scene, shadowGenerator);
+  // Die Strecke ist eine Einstellung, keine Architekturfrage - dasselbe
+  // Muster wie die Telemetriequelle in main.ts. Faellt das Laden aus, wird
+  // die Gerade gelaufen statt gar nichts: docs/assets.md haelt fest, was ein
+  // fehlendes Asset im Bootstrap anrichtet (schwarzer Bildschirm ohne
+  // Meldung), und das soll sich nicht wiederholen.
+  let world: World;
+  if (routeId) {
+    try {
+      world = RouteWorld.create(scene, camera, await loadRoute(routeId));
+    } catch (error) {
+      console.error(`[route] "${routeId}" nicht ladbar - es wird die Gerade gelaufen.`, error);
+      world = await StraightWorld.create(scene, camera, shadowGenerator);
+    }
+  } else {
+    world = await StraightWorld.create(scene, camera, shadowGenerator);
+  }
 
   // Neon/Notbeleuchtung zum Leuchten bringen (siehe track.ts Lichtfarben).
   const glow = new GlowLayer("glow", scene);
@@ -71,5 +89,5 @@ export async function createGameScene(engine: Engine): Promise<GameScene> {
   pipeline.grainEnabled = false; // siehe Docstring
   pipeline.chromaticAberrationEnabled = false; // siehe Docstring
 
-  return { scene, camera, track, pipeline };
+  return { scene, camera, world, pipeline };
 }

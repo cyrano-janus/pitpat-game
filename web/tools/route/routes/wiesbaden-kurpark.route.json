@@ -1,0 +1,105 @@
+{
+  "id": "wiesbaden-kurpark",
+  "name": "Kurpark Wiesbaden",
+  "_anker": "Fest eingetragen, NICHT aus der Bounding-Box gerechnet: sonst verschieben sich bei jedem Neubau alle Koordinaten und der git diff ist wertlos.",
+  "anchor": {
+    "lat": 50.0845,
+    "lon": 8.251
+  },
+  "bbox": [
+    50.0832,
+    8.247,
+    50.0858,
+    8.255
+  ],
+  "_segments": "Vorschlag der Schleifensuche (suggest.ts), vom Menschen uebernommen. 5 der 12 Wege werden nur teilweise durchlaufen - deshalb Abschnitte mit from/to statt blosser Way-IDs.",
+  "segments": [
+    {
+      "way": 1534284360,
+      "from": 272407659,
+      "to": 272407663
+    },
+    {
+      "way": 804696834,
+      "from": 272407663,
+      "to": 272407654
+    },
+    {
+      "way": 1192180463,
+      "from": 272407654,
+      "to": 11067645403
+    },
+    {
+      "way": 1192180460,
+      "from": 11067645403,
+      "to": 11067645399
+    },
+    {
+      "way": 74210344,
+      "from": 11067645399,
+      "to": 877783212
+    },
+    {
+      "way": 804696834,
+      "from": 877783212,
+      "to": 1687523772
+    },
+    {
+      "way": 1421433321,
+      "from": 1687523772,
+      "to": 13062424891
+    },
+    {
+      "way": 156512316,
+      "from": 13062424891,
+      "to": 13062424870
+    },
+    {
+      "way": 766479495,
+      "from": 13062424870,
+      "to": 272407641
+    },
+    {
+      "way": 804696834,
+      "from": 272407641,
+      "to": 272407640
+    },
+    {
+      "way": 144805266,
+      "from": 272407640,
+      "to": 1583079188
+    },
+    {
+      "way": 1421433323,
+      "from": 1583079188,
+      "to": 13062472412
+    },
+    {
+      "way": 1534284359,
+      "from": 13062472412,
+      "to": 13062472434
+    },
+    {
+      "way": 1421433327,
+      "from": 13062472434,
+      "to": 272407659
+    }
+  ],
+  "_expected": "Gegenprobe gegen eine falsche Abschnittsliste: weicht die gemessene Laenge staerker ab, bricht der Bau ab statt still Unsinn zu bauen.",
+  "expectedLengthM": 1091,
+  "lengthToleranceM": 120,
+  "sceneryRadiusM": 120,
+  "simplify": {
+    "routeEpsilonM": 0.35,
+    "buildingEpsilonM": 0.5,
+    "areaEpsilonM": 1.0
+  },
+  "laneWidthM": 6,
+  "buildingHeightDefaultsM": {
+    "house": 8,
+    "civic": 12,
+    "church": 20,
+    "shed": 3,
+    "other": 9
+  }
+}

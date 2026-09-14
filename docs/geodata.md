@@ -238,3 +238,46 @@ fehlender Abhängigkeit aussieht.
 Also trianguliert das **Werkzeug**, und die Datei liefert fertige Indizes.
 Gebäude brauchen das nicht: aus 1,7 m Augenhöhe im Nachtnebel sieht man nie
 ein Dach, nur Wände — und eine Wand ist zwei Dreiecke pro Umrisskante.
+
+## Was der erste gebaute Kurpark ergeben hat
+
+Gebaut am 14.09.2026 aus `tools/route/routes/wiesbaden-kurpark.route.json`.
+Alles hier ist gemessen, nicht geschätzt:
+
+| | |
+|---|---|
+| Achse | 68 → 57 Punkte nach Vereinfachung, **1090,5 m** |
+| Gespielte Runde | **1053,9 m** — siehe unten |
+| Kulisse | 70 Gebäude, 3 Flächen, 21 Landmarken |
+| Dateigröße | 19 kB |
+| Geometrie im Spiel | 5 Meshes, 4980 Dreiecke, 37 ms Aufbau |
+
+**Die gespielte Runde ist 3,3 % kürzer als die OSM-Polylinie.** 1090,5 m
+stehen in der Datei, 1053,9 m läuft man. Die Differenz entsteht fast
+vollständig beim Glätten, nicht beim Verrunden der Ecken — der Mindestradius
+von 4 bis 30 m ändert an der Länge nur 8 m. Das HUD zeigt die *gespielte*
+Länge; die Datei beschreibt die Geometrie, aus der sie entsteht.
+
+**Der Rundenschluss muss gedreht werden.** Die Abschnittsliste der
+Schleifensuche begann ausgerechnet in einer Ecke: **87,7 Grad** Nahtwinkel,
+also ein sichtbarer Knick bei jedem Rundenwechsel. Der Startpunkt einer
+Schleife ist frei wählbar, also dreht das Werkzeug den Ring auf die geradeste
+Stelle — hier um 3 Punkte, und der Nahtwinkel fällt auf **1,4 Grad**.
+
+**Die Gierratenbegrenzung sättigt, aber vernachlässigbar.** Bei 12 km/h und
+8 m Vorausblick verlangt die Strecke höchstens 49 Grad/s; die Grenze aus
+`docs/PLAN.md` §8 liegt bei 45. Betroffen sind **0,3 % der Strecke** an einer
+einzigen Stelle bei s ≈ 402 m. Dort schaut die Kamera für wenige Meter nicht
+ganz dorthin, wo die Route hinführt. Ob das beim Laufen auffällt, ist nicht
+geprüft — das entscheidet sich auf dem Band, nicht hier.
+
+**Das Lichtbudget gilt unverändert.** Die drei farbigen Punktlichter aus
+`docs/PLAN.md` §2 sitzen auf der geraden Strecke fest auf Segmenten. Eine
+Route hat keine Segmente, also wandern sie mit der Bogenlänge voraus. Es
+bleiben drei, unabhängig davon, wie lang die Runde ist.
+
+**Der Weiher fehlt.** Unter den Flächen sind nur Wiese, Gebüsch und ein
+Parkplatz. Der Teich im Kurpark ist vermutlich als Multipolygon-Relation
+erfasst, und Relationen überspringt das Werkzeug in dieser Fassung — nicht
+geprüft, bitte nachsehen.
+
