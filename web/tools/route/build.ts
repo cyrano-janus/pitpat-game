@@ -178,6 +178,28 @@ function centroid(points: readonly Pt[]): Pt {
   return { x: x / points.length, z: z / points.length };
 }
 
+/**
+ * Naechste Annaeherung eines ganzen Umrisses an die Achse.
+ *
+ * NICHT der Schwerpunkt: der Teich am Warmen Damm hat 86 Punkte, und sein
+ * Schwerpunkt liegt 314 m von der Strecke entfernt, waehrend sein Ufer sie
+ * fast beruehrt. Mit dem Schwerpunkt als Massstab fiel er aus der Kulisse -
+ * und die Parkwiese beinahe mit. Fuer kleine Gebaeude macht es keinen
+ * Unterschied, fuer grosse Flaechen den ganzen.
+ */
+function nearestOfOutline(
+  axis: readonly Pt[],
+  cum: readonly number[],
+  ring: readonly Pt[],
+): { sM: number; lateralM: number } {
+  let best = { sM: 0, lateralM: Infinity };
+  for (const p of ring) {
+    const hit = nearestOnRing(axis, cum, p);
+    if (Math.abs(hit.lateralM) < Math.abs(best.lateralM)) best = hit;
+  }
+  return best;
+}
+
 export async function main(args: string[]): Promise<number> {
   const specPath = valueOf(args, "--spec");
   if (!specPath) {
@@ -272,7 +294,7 @@ export async function main(args: string[]): Promise<number> {
     const ring = e.geometry.map((g) => proj.toLocal(g.lat, g.lon));
     ring.pop(); // OSM wiederholt den Anfangspunkt; unser Format schliesst implizit
     const mid = centroid(ring);
-    const near = nearestOnRing(axis, cum, mid);
+    const near = nearestOfOutline(axis, cum, ring);
     if (Math.abs(near.lateralM) > pad) continue; // zu weit weg, im Nebel unsichtbar
 
     if (tags.building) {

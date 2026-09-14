@@ -41,7 +41,7 @@ export async function createGameScene(engine: Engine, routeId?: string): Promise
 
   // Dichter Nebel, Sichtweite bewusst kurz (Out-4-Blood-Stimmung).
   scene.fogMode = Scene.FOGMODE_EXP2;
-  scene.fogDensity = 0.035;
+  scene.fogDensity = 0.018; // Startwert; ab dem ersten Bild fuehrt threatFx.ts ihn
   scene.fogColor = new Color3(0.03, 0.03, 0.05);
 
   const camera = createFirstPersonCamera(scene);

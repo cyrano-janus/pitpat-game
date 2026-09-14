@@ -14,17 +14,31 @@ interface VisualParams {
   fov: number;
 }
 
+/**
+ * Die Sichtweite folgt aus der Nebeldichte: bei EXP2 faellt die
+ * Durchlaessigkeit mit exp(-(d*dichte)^2), praktisch ist bei rund 3/dichte
+ * Schluss. 0,03 hiess also ~100 m - und damit blieben auf einer echten
+ * Strecke saemtliche Gebaeude unsichtbar, die im Median 122 m seitlich
+ * stehen. Man lief durch Schwaerze und erkannte den Ort nicht wieder.
+ *
+ * Die Werte sind deshalb geoeffnet, die Eskalation in ihrer Form erhalten:
+ * Ruhe ~170 m, Griffweite ~90 m. Der Nebel wird damit selbst zur Anzeige.
+ *
+ * ACHTUNG: Diese Presets ueberschreiben scene.fogDensity in JEDEM Bild. Wer
+ * die Sichtweite aendern will, aendert sie hier - eine Zuweisung in
+ * gameScene.ts bliebe wirkungslos.
+ */
 const PRESETS: Record<ThreatLevel, VisualParams> = {
-  ruhe: { fogDensity: 0.03, vignetteWeight: 2.0, vignetteColor: new Color4(0, 0, 0, 1), fov: 1.0 },
-  gewittert: { fogDensity: 0.038, vignetteWeight: 2.6, vignetteColor: new Color4(0, 0, 0, 1), fov: 1.02 },
+  ruhe: { fogDensity: 0.018, vignetteWeight: 2.0, vignetteColor: new Color4(0, 0, 0, 1), fov: 1.0 },
+  gewittert: { fogDensity: 0.023, vignetteWeight: 2.6, vignetteColor: new Color4(0, 0, 0, 1), fov: 1.02 },
   verfolgung: {
-    fogDensity: 0.045,
+    fogDensity: 0.028,
     vignetteWeight: 3.4,
     vignetteColor: new Color4(0.35, 0.05, 0.05, 1),
     fov: 1.08,
   },
   griffweite: {
-    fogDensity: 0.055,
+    fogDensity: 0.034,
     vignetteWeight: 4.2,
     vignetteColor: new Color4(0.55, 0.05, 0.05, 1),
     fov: 1.16,

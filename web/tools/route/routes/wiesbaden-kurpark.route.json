@@ -88,7 +88,7 @@
   "_expected": "Gegenprobe gegen eine falsche Abschnittsliste: weicht die gemessene Laenge staerker ab, bricht der Bau ab statt still Unsinn zu bauen.",
   "expectedLengthM": 1091,
   "lengthToleranceM": 120,
-  "sceneryRadiusM": 120,
+  "sceneryRadiusM": 200,
   "simplify": {
     "routeEpsilonM": 0.35,
     "buildingEpsilonM": 0.5,
@@ -101,5 +101,6 @@
     "church": 20,
     "shed": 3,
     "other": 9
-  }
+  },
+  "_sceneryRadiusM": "Etwas mehr als die Sichtweite bei fogDensity 0.018 (~170 m)."
 }

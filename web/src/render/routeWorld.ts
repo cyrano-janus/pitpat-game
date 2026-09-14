@@ -14,6 +14,7 @@ import {
 } from "@babylonjs/core";
 import { CM_PER_M, type RouteAreaKind, type RouteFile } from "../core/route/types";
 import { RoutePath, wrapPi, type RouteSample } from "../core/route/path";
+import { buildScenery } from "./routeScenery";
 import type { World, WorldPose } from "./world";
 
 /**
@@ -105,10 +106,17 @@ export class RouteWorld implements World {
     // Streckenrichtung - die Ratenbegrenzung unten greift nur auf `yaw`,
     // nicht auf eine Kamera, die nie gesetzt wurde. Ein Test misst das.
     world.applyPose();
+    // Reihenfolge von unten nach oben: Boden, Flaechen, Fahrbahn, Aufbauten.
+    const scenery = buildScenery(scene, path, file);
+    world.meshes.push(...scenery.meshes);
+    world.meshes.push(...buildAreas(scene, file));
     world.meshes.push(buildRoad(scene, path, file));
     const buildings = buildBuildings(scene, file);
     if (buildings) world.meshes.push(buildings);
-    world.meshes.push(...buildAreas(scene, file));
+    console.info(
+      `[route] ${file.name}: ${scenery.treeCount} Baeume, ${scenery.lampCount} Laternen, ` +
+        `${file.buildings.length} Gebaeude, ${file.areas.length} Flaechen`,
+    );
     for (const spec of MOOD_LIGHTS) {
       const light = new PointLight(`route-mood-${spec.offsetM}`, new Vector3(0, 2.2, 0), scene);
       light.diffuse = spec.color;

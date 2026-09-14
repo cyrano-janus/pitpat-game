@@ -20,9 +20,13 @@ try {
   console.log(`Aufbau  : ${buildMs} ms`);
   console.log(`Meshes  : ${scene.meshes.length}`);
   for (const m of scene.meshes) {
-    const n = m.getTotalIndices() / 3;
+    // Thin Instances mitzaehlen - sonst meldet das Werkzeug die Basis-Mesh
+    // und behauptet, eine Welt mit 700 Baeumen koste 144 Dreiecke.
+    const inst = Math.max(1, m.thinInstanceCount || 1);
+    const n = (m.getTotalIndices() / 3) * inst;
     tris += n;
-    console.log(`   ${m.name.padEnd(22)} ${m.getTotalVertices().toString().padStart(7)} Vertices  ${n.toFixed(0).padStart(6)} Dreiecke`);
+    const label = inst > 1 ? `${m.name} x${inst}` : m.name;
+    console.log(`   ${label.padEnd(26)} ${n.toFixed(0).padStart(7)} Dreiecke`);
   }
   console.log(`Dreiecke gesamt: ${tris.toFixed(0)}  (Budget 400.000 laut docs/perf.md)`);
 

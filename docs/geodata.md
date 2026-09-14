@@ -276,8 +276,76 @@ geprüft — das entscheidet sich auf dem Band, nicht hier.
 Route hat keine Segmente, also wandern sie mit der Bogenlänge voraus. Es
 bleiben drei, unabhängig davon, wie lang die Runde ist.
 
-**Der Weiher fehlt.** Unter den Flächen sind nur Wiese, Gebüsch und ein
-Parkplatz. Der Teich im Kurpark ist vermutlich als Multipolygon-Relation
-erfasst, und Relationen überspringt das Werkzeug in dieser Fassung — nicht
-geprüft, bitte nachsehen.
+**Der Schwerpunkt ist für große Flächen ein untauglicher Maßstab.** Der erste
+Bau unterschlug den Weiher, und die Vermutung „vermutlich eine
+Multipolygon-Relation" war falsch: er ist ein gewöhnlicher Way. Er fiel raus,
+weil der Kulissenfilter den *Schwerpunkt* des Umrisses maß — bei einem
+86-Punkte-Teich liegt der 314 m von der Strecke entfernt, während sein Ufer
+sie fast berührt. Gemessen wird seither der nächstgelegene Umrisspunkt. Für
+kleine Gebäude macht das keinen Unterschied, für Flächen den ganzen:
+
+| | vorher (Schwerpunkt) | nachher (nächster Punkt) |
+|---|---|---|
+| Gebäude | 70 | **161** |
+| Flächen | 3 | **11** |
+| Landmarken | 21 | **31** |
+| Datei | 19 kB | 45 kB |
+
+Erst damit sind Weiher, Kuranlagen, Bowling Green und Warmer Damm in der
+Kulisse — und ein Gebäude steht 1 m neben dem Weg.
+
+## Warum eine Route eine eigene Kulisse braucht
+
+Die erste spielbare Fassung sah schlecht aus, und der Grund war nicht die
+Leistung, sondern eine fehlende Kunstschicht: `render/routeWorld.ts` hatte
+die Geometrie aus `render/track.ts` übernommen, aber nichts von dessen
+Ausstattung. Konkret fehlte:
+
+- **Alle Requisiten.** Laternen, Masten und Straßenrand-Requisiten liegen in
+  `track.ts`; eine Route rief `loadTrackAssets` nie auf. Damit zog nichts nah
+  an der Kamera vorbei — und ohne Nahfeld gibt es kein Tempogefühl.
+- **Alles Leuchtende.** Der `GlowLayer` war aktiv, aber kein Objekt der Route
+  war emissiv. Er arbeitete ins Leere.
+- **Der Boden.** Neben der 6 m breiten Fahrbahn war schlicht nichts. Die
+  OSM-Gebäude stehen im Median 122 m seitlich, also jenseits der damaligen
+  Nebelgrenze von ~100 m. Man lief durch Schwärze.
+
+Die Kulisse steht jetzt in `render/routeScenery.ts`:
+
+- **Bäume werden gestreut, nicht importiert.** Im Kurpark sind ganze **drei**
+  `natural=tree` erfasst, obwohl der Park voll davon ist. Gestreut wird in
+  die Dreiecke, die das Werkzeug für die Flächen ohnehin mitliefert — damit
+  stehen sie garantiert innerhalb der Wiese. Flächengewichtet, sonst häufen
+  sie sich in den kleinen Dreiecken feingliedriger Uferlinien; und mit
+  4,5 m Abstand zur Achse, sonst steht einer auf dem Weg.
+- **Laternenköpfe sind emissiv, nicht beleuchtet.** Sie leuchten damit
+  sichtbar, ohne Lichtbudget zu verbrauchen: die drei echten Punktlichter
+  aus `docs/perf.md` bleiben unangetastet, und der GlowLayer hat endlich
+  etwas zu tun.
+- **Jede Gattung ist eine Mesh mit Thin Instances.** 700 Bäume und 43
+  Laternen kosten vier Draw Calls.
+
+Gemessen mit `NullEngine` (`tools/verify.mjs`): **11 Meshes, 98.806
+Dreiecke**, 193 ms Aufbau. Ein Viertel des Dreiecksbudgets, weit unter den
+150 Draw Calls.
+
+## Die Sichtweite steht in threatFx.ts, nicht in gameScene.ts
+
+`render/threatFx.ts` überschreibt `scene.fogDensity` in **jedem** Bild aus
+seinen Presets. Eine Zuweisung in `gameScene.ts` ist wirkungslos — der Wert
+dort ist nur der Startwert fürs erste Bild.
+
+Die Dichten sind geöffnet worden, die Form der Eskalation blieb:
+
+| Stufe | vorher | jetzt | Sichtweite |
+|---|---|---|---|
+| Ruhe | 0,030 | **0,018** | ~170 m |
+| Gewittert | 0,038 | 0,023 | ~130 m |
+| Verfolgung | 0,045 | 0,028 | ~105 m |
+| Griffweite | 0,055 | 0,034 | ~90 m |
+
+Bei EXP2 fällt die Durchlässigkeit mit `exp(-(d·Dichte)²)`; praktisch ist bei
+rund `3/Dichte` Schluss. Mit den alten Werten blieb auf einer echten Strecke
+jedes Gebäude unsichtbar. Jetzt taucht das Kurhaus auf — und der Nebel wird
+zur Anzeige der Bedrohungsstufe, statt nur Stimmung zu sein.
 
