@@ -3,7 +3,7 @@
 Zombie-Runner für das PitPat DeeRun Walking Pad
 Web-Game · Babylon.js 9 · First-Person · Optik nach *Out 4 Blood* · Spielprinzip nach *Zombies, Run!*
 
-Stand: 27.08.2026 · Status: Konzept (noch kein Code) · ersetzt Plan v1 (Python/pygame)
+Plan vom 27.08.2026 · ersetzt Plan v1 (Python/pygame) · der erreichte Stand steht im [README](../README.md) unter „Stand"
 
 **Getroffene Entscheidungen**
 

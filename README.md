@@ -158,6 +158,10 @@ Steigung gibt es an diesem Gerät nicht.
 
 ## Stand
 
+**Stand 2026-11-30.** Gebaut bis M5, mit einer echten Strecke. **Als Nächstes
+M6**: Missionen, Audio-Drama, Web Bluetooth direkt. Die Lizenz des Codes ist
+nicht festgelegt.
+
 | Meilenstein | Was | Status |
 |---|---|---|
 | M0 | Vite + Babylon 9, Perf-Baseline auf Intel UHD 620 | ✅ gemessen, siehe [`docs/perf.md`](docs/perf.md) |
